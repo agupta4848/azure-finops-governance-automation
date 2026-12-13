@@ -1,0 +1,19 @@
+{
+  "properties": {
+    "displayName": "Require Environment and CostCenter Tags",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Enforces Environment and CostCenter tags across Hub and Spoke resource groups for FinOps attribution.",
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          { "field": "tags['Environment']", "exists": "false" },
+          { "field": "tags['CostCenter']", "exists": "false" }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}
